@@ -1,0 +1,470 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{padding:1.5rem 0;font-family:var(--font-sans)}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.brand-icon{width:36px;height:36px;border-radius:50%;background:#E6F1FB;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.brand-icon svg{color:#185FA5;width:18px;height:18px}
+.brand-name{font-size:14px;font-weight:500;color:var(--color-text-primary);line-height:1.2}
+.brand-sub{font-size:11px;color:var(--color-text-secondary)}
+.progress{display:flex;gap:5px;margin-bottom:1.5rem}
+.pd{height:3px;flex:1;background:var(--color-border-tertiary);border-radius:2px;transition:background .3s}
+.pd.on{background:#185FA5}
+.step{display:none}.step.active{display:block}
+.sh{margin-bottom:1.25rem}
+.sh h2{font-size:17px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px}
+.sh p{font-size:13px;color:var(--color-text-secondary)}
+.qlabel{display:block;font-size:13px;color:var(--color-text-secondary);margin-bottom:9px}
+.qg{margin-bottom:1.25rem}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:20px;padding:7px 15px;font-size:13px;font-weight:500;cursor:pointer;color:var(--color-text-primary);transition:all .15s}
+.pill:hover{border-color:#185FA5;color:#185FA5}
+.pill.sel{background:#E6F1FB;border-color:#185FA5;color:#0C447C}
+.pill.sel-warn{background:#FAEEDA;border-color:#BA7517;color:#633806}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}
+.copt{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:13px;cursor:pointer;text-align:center;transition:all .15s}
+.copt:hover{border-color:#185FA5}
+.copt.sel{background:#E6F1FB;border-color:#185FA5}
+.copt svg{display:block;margin:0 auto 7px;color:var(--color-text-secondary);width:22px;height:22px}
+.copt.sel svg{color:#185FA5}
+.cl{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.cs{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+.rg{display:flex;flex-direction:column;gap:7px}
+.rrow{display:flex;align-items:center;gap:11px}
+.rrow input{flex:1}
+.rv{font-size:13px;font-weight:500;color:var(--color-text-primary);min-width:120px;text-align:right}
+.rlabs{display:flex;justify-content:space-between;font-size:11px;color:var(--color-text-tertiary)}
+.nav{display:flex;justify-content:space-between;margin-top:1.25rem;gap:10px}
+.btn{padding:8px 18px;border-radius:var(--border-radius-md);font-size:13px;font-weight:500;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);transition:all .15s}
+.btn:hover{background:var(--color-background-secondary)}
+.btn.pri{background:#185FA5;border-color:#0C447C;color:#fff}
+.btn.pri:hover{background:#0C447C}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.warn-box{background:#FAEEDA;border:0.5px solid #BA7517;border-radius:var(--border-radius-md);padding:12px 14px;font-size:13px;color:#633806;margin-top:10px;line-height:1.6;display:none}
+.warn-box strong{font-weight:500;display:block;margin-bottom:3px}
+.result-wrap{display:none;padding:1.5rem 0}
+.spinner-row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--color-text-secondary);padding:1.5rem 0}
+.spinner{width:16px;height:16px;border:2px solid var(--color-border-tertiary);border-top-color:#185FA5;border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.melhor-escolha{display:flex;align-items:center;gap:10px;background:#E6F1FB;border:0.5px solid #185FA5;border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:14px}
+.mc-star{width:28px;height:28px;background:#185FA5;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mc-star svg{width:14px;height:14px;color:#fff}
+.mc-label{font-size:11px;color:#185FA5;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.mc-name{font-size:14px;font-weight:500;color:#0C447C}
+
+.score-breakdown{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 14px;margin-bottom:14px}
+.sb-title{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+.sb-rows{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sb-item{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.sb-item .si-label{color:var(--color-text-secondary)}
+.sb-item .si-pts{font-weight:500;color:var(--color-text-primary)}
+.sb-total{border-top:0.5px solid var(--color-border-tertiary);margin-top:8px;padding-top:8px;display:flex;justify-content:space-between;align-items:center}
+.sb-total .st-label{font-size:12px;font-weight:500;color:var(--color-text-secondary)}
+.sb-total .st-val{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+.score-bar{display:flex;align-items:center;gap:8px;margin-top:8px}
+.score-track{flex:1;height:5px;background:var(--color-border-tertiary);border-radius:3px;overflow:hidden}
+.score-fill{height:100%;border-radius:3px}
+.tier-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--color-text-tertiary);margin-top:4px}
+
+.rec-card{background:var(--color-background-primary);border:2px solid #185FA5;border-radius:var(--border-radius-lg);padding:1.25rem 1.5rem;margin-bottom:1rem}
+.rec-card h3{font-size:18px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.rec-price{font-size:13px;color:var(--color-text-secondary);margin-bottom:12px}
+.rec-diag{font-size:13px;color:var(--color-text-secondary);line-height:1.65;margin-bottom:12px}
+.rec-items{list-style:none;font-size:13px;border-top:0.5px solid var(--color-border-tertiary);padding-top:10px;margin-bottom:12px}
+.rec-items li{padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:flex-start;gap:7px;color:var(--color-text-primary)}
+.rec-items li:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#185FA5;margin-top:5px;flex-shrink:0}
+.next-box{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 13px;font-size:13px;color:var(--color-text-secondary)}
+.next-box strong{color:var(--color-text-primary);font-weight:500}
+
+.outros-title{font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
+.outros-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:1rem}
+.outro-card{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px 13px}
+.oc-name{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px}
+.oc-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+
+.alerta-mei{background:#FAEEDA;border:1.5px solid #BA7517;border-radius:var(--border-radius-lg);padding:1.25rem 1.5rem;margin-bottom:1rem}
+.am-title{font-size:16px;font-weight:500;color:#412402;margin-bottom:6px}
+.am-desc{font-size:13px;color:#633806;line-height:1.65;margin-bottom:14px}
+.am-cta{background:#BA7517;color:#fff;border:none;border-radius:var(--border-radius-md);padding:9px 18px;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;display:inline-block}
+.am-cta:hover{background:#854F0B}
+
+.cta-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#185FA5;color:#fff;border:none;border-radius:var(--border-radius-md);padding:11px;font-size:13px;font-weight:500;cursor:pointer;margin-bottom:10px;text-decoration:none;transition:background .15s}
+.cta-btn:hover{background:#0C447C}
+.cta-btn svg{width:16px;height:16px;flex-shrink:0}
+.restart{text-align:center;margin-top:.75rem}
+.restart a{font-size:12px;color:#185FA5;cursor:pointer}
+.restart a:hover{text-decoration:underline}
+.footer-brand{border-top:0.5px solid var(--color-border-tertiary);padding-top:10px;margin-top:4px;text-align:center;font-size:11px;color:var(--color-text-tertiary)}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Consultor contábil Jordana Amorim — recomendação de pacote</h2>
+
+<div class="wrap" id="fw">
+  <div class="brand">
+    <div class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+    <div><div class="brand-name">Jordana Amorim Contabilidade</div><div class="brand-sub">Diagnóstico gratuito de enquadramento</div></div>
+  </div>
+
+  <div class="progress"><div class="pd on" id="pd1"></div><div class="pd" id="pd2"></div><div class="pd" id="pd3"></div><div class="pd" id="pd4"></div></div>
+
+  <div class="step active" id="s1">
+    <div class="sh"><h2>Qual é o porte da sua empresa?</h2><p>Isso define as regras e limites do seu enquadramento.</p></div>
+    <div class="qg">
+      <span class="qlabel">Selecione o perfil:</span>
+      <div class="cards" id="porte">
+        <div class="copt" data-val="mei" onclick="selCard(this,'porte')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <div class="cl">MEI</div><div class="cs">Microempreendedor</div>
+        </div>
+        <div class="copt" data-val="me" onclick="selCard(this,'porte')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="10" width="18" height="11" rx="1"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>
+          <div class="cl">Microempresa</div><div class="cs">ME / pequeno porte</div>
+        </div>
+        <div class="copt" data-val="epp" onclick="selCard(this,'porte')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="1"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          <div class="cl">EPP / Média</div><div class="cs">Empresa de maior porte</div>
+        </div>
+      </div>
+    </div>
+    <div class="nav"><span></span><button class="btn pri" onclick="goStep(2)" id="b1" disabled>Continuar</button></div>
+  </div>
+
+  <div class="step" id="s2">
+    <div class="sh"><h2>Qual é o faturamento mensal?</h2><p>Informe o valor médio mensal da sua empresa.</p></div>
+    <div class="qg">
+      <div class="rg">
+        <div class="rrow"><input type="range" id="fat" min="0" max="120000" step="500" value="5000" oninput="updFat()"><span class="rv" id="fatv">R$ 5.000/mês</span></div>
+        <div class="rlabs"><span>R$ 0</span><span>R$ 120.000+</span></div>
+      </div>
+    </div>
+    <div class="warn-box" id="warnFat"><strong>Atenção — possível inconsistência MEI</strong>O limite de faturamento do MEI é R$ 6.750/mês. O valor informado ultrapassa esse limite.</div>
+    <div class="nav"><button class="btn" onclick="goStep(1)">Voltar</button><button class="btn pri" onclick="goStep(3)">Continuar</button></div>
+  </div>
+
+  <div class="step" id="s3">
+    <div class="sh"><h2>Quantos funcionários a empresa possui?</h2><p>Inclua todos os colaboradores com carteira assinada.</p></div>
+    <div class="qg">
+      <span class="qlabel">Selecione a faixa:</span>
+      <div class="pills" id="funcs">
+        <div class="pill" data-val="0" onclick="selPill(this,'funcs')">Nenhum</div>
+        <div class="pill" data-val="1" onclick="selPill(this,'funcs')">1 funcionário</div>
+        <div class="pill" data-val="2-3" onclick="selPill(this,'funcs')">2 a 3</div>
+        <div class="pill" data-val="4-10" onclick="selPill(this,'funcs')">4 a 10</div>
+        <div class="pill" data-val="+10" onclick="selPill(this,'funcs')">Mais de 10</div>
+      </div>
+      <div class="warn-box" id="warnFunc"><strong>Atenção — possível inconsistência MEI</strong>MEI permite no máximo 1 funcionário. O número informado ultrapassa esse limite.</div>
+    </div>
+    <div class="nav"><button class="btn" onclick="goStep(2)">Voltar</button><button class="btn pri" onclick="goStep(4)" id="b3" disabled>Continuar</button></div>
+  </div>
+
+  <div class="step" id="s4">
+    <div class="sh"><h2>O que você mais precisa agora?</h2><p>Pode selecionar mais de uma opção.</p></div>
+    <div class="qg">
+      <span class="qlabel">Necessidades principais:</span>
+      <div class="pills" id="needs">
+        <div class="pill" data-val="suporte" onclick="togPill(this,'needs')">Só suporte básico</div>
+        <div class="pill" data-val="obrigacoes" onclick="togPill(this,'needs')">Cumprir obrigações</div>
+        <div class="pill" data-val="notas" onclick="togPill(this,'needs')">Emissão de notas</div>
+        <div class="pill" data-val="crescimento" onclick="togPill(this,'needs')">Crescimento</div>
+        <div class="pill" data-val="relatorios" onclick="togPill(this,'needs')">Relatórios gerenciais</div>
+        <div class="pill" data-val="planejamento" onclick="togPill(this,'needs')">Planejamento tributário</div>
+        <div class="pill" data-val="trabalhista" onclick="togPill(this,'needs')">Folha / trabalhista</div>
+        <div class="pill" data-val="estrategia" onclick="togPill(this,'needs')">Estratégia empresarial</div>
+      </div>
+    </div>
+    <div class="qg" style="margin-top:.5rem">
+      <span class="qlabel">Com qual urgência você precisa?</span>
+      <div class="pills" id="urgencia">
+        <div class="pill" data-val="planejado" onclick="selPill(this,'urgencia')">Planejado</div>
+        <div class="pill" data-val="breve" onclick="selPill(this,'urgencia')">Em breve</div>
+        <div class="pill" data-val="imediato" onclick="selPill(this,'urgencia')">Imediato</div>
+      </div>
+    </div>
+    <div class="nav"><button class="btn" onclick="goStep(3)">Voltar</button><button class="btn pri" onclick="getRec()" id="b4" disabled>Ver diagnóstico ↗</button></div>
+  </div>
+</div>
+
+<div class="result-wrap" id="rw">
+  <div class="brand" style="margin-bottom:1.25rem">
+    <div class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+    <div><div class="brand-name">Jordana Amorim Contabilidade</div><div class="brand-sub">Resultado do diagnóstico</div></div>
+  </div>
+  <div id="loading" class="spinner-row"><div class="spinner"></div><span>Calculando pontuação e gerando diagnóstico...</span></div>
+  <div id="rec" style="display:none"></div>
+  <div class="restart"><a onclick="restart()">← Recomeçar</a></div>
+  <div class="footer-brand">Jordana Amorim Contabilidade · (83) 8234-9945</div>
+</div>
+
+<script>
+const WA_NUM = '5583823499455';
+const S = {porte:null, fat:5000, funcs:null, needs:[], urgencia:null};
+
+function waLink(msg){ return 'https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(msg); }
+
+function goStep(n){
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  for(let i=1;i<=4;i++) document.getElementById('pd'+i).classList.toggle('on',i<=n);
+  checkMEI();
+}
+
+function selCard(el,gid){
+  document.querySelectorAll('#'+gid+' .copt').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel'); S[gid]=el.dataset.val;
+  if(gid==='porte') document.getElementById('b1').disabled=false;
+  checkMEI();
+}
+
+function selPill(el,gid){
+  document.querySelectorAll('#'+gid+' .pill').forEach(p=>{p.classList.remove('sel');p.classList.remove('sel-warn')});
+  el.classList.add('sel'); S[gid]=el.dataset.val;
+  if(gid==='funcs'){document.getElementById('b3').disabled=false; checkMEI();}
+  if(gid==='urgencia') checkB4();
+}
+
+function togPill(el,gid){
+  el.classList.toggle('sel');
+  const v=el.dataset.val;
+  if(el.classList.contains('sel')) S.needs.push(v);
+  else S.needs=S.needs.filter(x=>x!==v);
+  checkB4();
+}
+
+function checkB4(){ document.getElementById('b4').disabled=!(S.needs.length>0&&S.urgencia); }
+
+function updFat(){
+  const v=parseInt(document.getElementById('fat').value); S.fat=v;
+  document.getElementById('fatv').textContent=v>=120000?'R$ 120.000+/mês':'R$ '+v.toLocaleString('pt-BR')+'/mês';
+  checkMEI();
+}
+
+function checkMEI(){
+  const wf=document.getElementById('warnFat'), wfu=document.getElementById('warnFunc');
+  if(S.porte==='mei'){
+    wf.style.display=S.fat>6750?'block':'none';
+    const funcInvalid=S.funcs&&S.funcs!=='0'&&S.funcs!=='1';
+    wfu.style.display=funcInvalid?'block':'none';
+    if(funcInvalid){
+      const fp=document.querySelector('#funcs .pill.sel');
+      if(fp){fp.classList.remove('sel');fp.classList.add('sel-warn');}
+    }
+  } else { wf.style.display='none'; wfu.style.display='none'; }
+}
+
+function isMEIInvalid(){ return S.porte==='mei'&&(S.fat>6750||(S.funcs&&S.funcs!=='0'&&S.funcs!=='1')); }
+
+function calcScore(){
+  let pts=0, breakdown={};
+
+  if(S.fat<=6750)        {pts+=1; breakdown.fat={label:'até R$6.750',pts:1};}
+  else if(S.fat<=13500)  {pts+=2; breakdown.fat={label:'até R$13.500',pts:2};}
+  else if(S.fat<=50000)  {pts+=3; breakdown.fat={label:'até R$50.000',pts:3};}
+  else if(S.fat<=100000) {pts+=4; breakdown.fat={label:'até R$100.000',pts:4};}
+  else                   {pts+=5; breakdown.fat={label:'acima R$100.000',pts:5};}
+
+  const fm={'0':1,'1':1,'2-3':2,'4-10':3,'+10':4};
+  const fp=fm[S.funcs]||1; pts+=fp;
+  const fl={'0':'0 func.','1':'1 func.','2-3':'2-3 func.','4-10':'4-10 func.','+10':'+10 func.'};
+  breakdown.funcs={label:fl[S.funcs]||S.funcs, pts:fp};
+
+  const hasAlto=S.needs.some(n=>['crescimento','planejamento','estrategia'].includes(n));
+  const hasMed=S.needs.some(n=>['obrigacoes','notas','relatorios','trabalhista'].includes(n));
+  const np=hasAlto?3:hasMed?2:1; pts+=np;
+  breakdown.needs={label:hasAlto?'crescimento/estratégia':hasMed?'obrigações/organização':'suporte básico', pts:np};
+
+  const um={planejado:1,breve:2,imediato:3};
+  const up=um[S.urgencia]||1; pts+=up;
+  breakdown.urgencia={label:S.urgencia, pts:up};
+
+  return {total:pts, breakdown};
+}
+
+function getTier(score, porte){
+  if(porte==='mei') return score<=4?{name:'Pacote MEI Inicial',preco:'R$150 a R$250',key:'mei-inicial'}:{name:'Pacote MEI Essencial',preco:'R$250 a R$350',key:'mei-essencial'};
+  if(score<=6)  return {name:'Pacote Básico',preco:'a partir de R$ 599',key:'basico'};
+  if(score<=11) return {name:'Pacote Essencial',preco:'a partir de R$ 799',key:'essencial'};
+  return {name:'Pacote Avançado',preco:'a partir de R$ 1.599',key:'avancado'};
+}
+
+function getAllTiers(porte){
+  if(porte==='mei') return [
+    {name:'Pacote MEI Inicial',preco:'R$150 a R$250',key:'mei-inicial'},
+    {name:'Pacote MEI Essencial',preco:'R$250 a R$350',key:'mei-essencial'}
+  ];
+  return [
+    {name:'Pacote Básico',preco:'a partir de R$ 599',key:'basico'},
+    {name:'Pacote Essencial',preco:'a partir de R$ 799',key:'essencial'},
+    {name:'Pacote Avançado',preco:'a partir de R$ 1.599',key:'avancado'}
+  ];
+}
+
+const PACOTES_DESC = {
+  'mei-inicial': ['DAS mensal em dia','Declaração anual (DASN)','Suporte básico contábil'],
+  'mei-essencial': ['DAS mensal em dia','Declaração anual (DASN)','Emissão de notas fiscais','Apoio financeiro básico','Orientação para crescimento'],
+  'basico': ['Contabilidade básica completa','Apuração e recolhimento de impostos','Escrituração fiscal','Suporte padrão contábil'],
+  'essencial': ['Tudo do Pacote Básico','Relatórios gerenciais mensais','Suporte trabalhista e folha de pagamento','Apoio na tomada de decisão'],
+  'avancado': ['Tudo do Pacote Essencial','Planejamento tributário estratégico','Gestão financeira consultiva','Reuniões estratégicas periódicas']
+};
+
+const fmtFuncs={'0':'Nenhum','1':'1 funcionário','2-3':'2 a 3','4-10':'4 a 10','+10':'Mais de 10'};
+const fmtNeeds={suporte:'Suporte básico',obrigacoes:'Obrigações fiscais',notas:'Emissão de notas',crescimento:'Crescimento',relatorios:'Relatórios',planejamento:'Planejamento tributário',trabalhista:'Folha/trabalhista',estrategia:'Estratégia empresarial'};
+const fmtUrg={planejado:'Planejado',breve:'Em breve',imediato:'Imediato'};
+function fmtFat(v){return v>=120000?'R$ 120.000+':'R$ '+v.toLocaleString('pt-BR');}
+
+async function getRec(){
+  document.getElementById('fw').style.display='none';
+  document.getElementById('rw').style.display='block';
+  document.getElementById('loading').style.display='flex';
+  document.getElementById('rec').style.display='none';
+
+  if(isMEIInvalid()){ await new Promise(r=>setTimeout(r,600)); showMEIAlert(); return; }
+
+  const {total, breakdown} = calcScore();
+  const tier = getTier(total, S.porte);
+  const allTiers = getAllTiers(S.porte);
+  const outros = allTiers.filter(t=>t.key!==tier.key);
+
+  const needsLabels = S.needs.map(n=>fmtNeeds[n]).join(', ');
+
+  const outrosDesc = {
+    'basico': 'Contabilidade básica, apuração de impostos, escrituração fiscal e suporte contábil padrão',
+    'essencial': 'Tudo do Básico + relatórios gerenciais, folha de pagamento e apoio na tomada de decisão',
+    'avancado': 'Tudo do Essencial + planejamento tributário estratégico, gestão financeira consultiva e reuniões estratégicas',
+    'mei-inicial': 'DAS mensal, declaração anual (DASN) e suporte básico',
+    'mei-essencial': 'DAS, DASN, emissão de notas fiscais, apoio financeiro e orientação para crescimento'
+  };
+
+  const prompt = `Você é Jordana Amorim, consultora contábil. Com base no perfil abaixo, gere um diagnóstico fiscal personalizado que CONFIRME o pacote já escolhido pelo sistema.
+
+━━━ PACOTE RECOMENDADO PELO SISTEMA ━━━
+Nome: ${tier.name}
+Preço: ${tier.preco}
+Inclui: ${(PACOTES_DESC[tier.key]||[]).join(', ')}
+Pontuação do perfil: ${total}/14 pts
+
+━━━ PERFIL DO CLIENTE ━━━
+Porte: ${S.porte==='mei'?'MEI':S.porte==='me'?'Microempresa (ME)':'EPP / Média empresa'}
+Faturamento: ${fmtFat(S.fat)}/mês
+Funcionários: ${fmtFuncs[S.funcs]}
+Necessidades declaradas: ${needsLabels}
+Urgência: ${fmtUrg[S.urgencia]}
+
+━━━ OUTROS PACOTES ANALISADOS ━━━
+${outros.map(o=>`- ${o.name} (${o.preco}): ${outrosDesc[o.key]||''}`).join('\n')}
+
+━━━ INSTRUÇÕES ━━━
+- O campo "diagnostico" deve descrever a situação atual da empresa em 2-3 frases, citando faturamento, funcionários e necessidades de forma consultiva. Mencione explicitamente que o "${tier.name}" é a escolha indicada.
+- O campo "justificativa" deve explicar em 1-2 frases por que este pacote é o mais adequado para este perfil específico (não genérico).
+- O campo "proximo_passo" deve ser uma orientação clara: se urgência for "imediato" ou "breve", incentive contato imediato; se "planejado", oriente a agendar uma conversa.
+- O campo "outros_motivos" deve explicar em 1 frase curta e direta por que cada outro pacote NÃO é o ideal AGORA para este perfil (sendo honesto: ex: "muito simples para seu volume" ou "complexidade além do necessário agora").
+
+Gere APENAS JSON puro (sem markdown, sem backticks, sem texto antes ou depois):
+{
+  "diagnostico": "diagnóstico da situação atual da empresa em 2-3 frases consultivas, citando faturamento e necessidades, confirmando o ${tier.name} como escolha indicada",
+  "justificativa": "1-2 frases específicas explicando por que este pacote se encaixa neste perfil",
+  "proximo_passo": "orientação de próximo passo baseada na urgência '${S.urgencia}'",
+  "outros_motivos": [${outros.map(o=>`"motivo em 1 frase curta e direta por que '${o.name}' não é o ideal agora"`).join(',')}]
+}`;
+
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:800,messages:[{role:'user',content:prompt}]})});
+    const data=await res.json();
+    const txt=data.content.map(i=>i.text||'').join('');
+    const parsed=JSON.parse(txt.replace(/```json|```/g,'').trim());
+    showRec(total, breakdown, tier, outros, parsed);
+  }catch(e){
+    console.error('Erro diagnóstico:', e);
+    showRec(total, breakdown, tier, outros, {
+      diagnostico: `Com base no seu perfil — ${fmtFat(S.fat)}/mês, ${fmtFuncs[S.funcs]} e necessidades em ${needsLabels} — o sistema indicou o ${tier.name} como a solução mais adequada para sua empresa neste momento.`,
+      justificativa: 'Este pacote cobre exatamente o que seu negócio precisa agora, com o suporte certo para o seu porte e complexidade.',
+      proximo_passo: S.urgencia==='imediato'?'Entre em contato com a Jordana agora mesmo para iniciar o processo rapidamente.':'Agende uma conversa com a Jordana para tirar todas as dúvidas antes de contratar.',
+      outros_motivos: outros.map(o=>o.key==='basico'?'Pode não cobrir todas as suas necessidades atuais.':o.key==='avancado'?'Complexidade acima do necessário para o seu momento.':'Não é o mais adequado para o seu perfil e porte.')
+    });
+  }
+}
+
+function showRec(total, breakdown, tier, outros, ai){
+  document.getElementById('loading').style.display='none';
+
+  const barColor=tier.key==='basico'||tier.key==='mei-inicial'?'#639922':tier.key==='essencial'||tier.key==='mei-essencial'?'#185FA5':'#534AB7';
+  const pct=Math.min(Math.round((total/14)*100),100);
+
+  const bdRows=Object.entries(breakdown).map(([k,v])=>{
+    const kl={fat:'Faturamento',funcs:'Funcionários',needs:'Necessidade',urgencia:'Urgência'}[k]||k;
+    return `<div class="sb-item"><span class="si-label">${kl}: ${v.label}</span><span class="si-pts">+${v.pts} pt${v.pts>1?'s':''}</span></div>`;
+  }).join('');
+
+  const beneficios = PACOTES_DESC[tier.key]||[];
+  const benHtml = beneficios.map(b=>`<li>${b}</li>`).join('');
+
+  const outrosHtml = outros.filter(o=>o.name).map((o,i)=>`
+    <div class="outro-card">
+      <div class="oc-name">${o.name}</div>
+      <div class="oc-desc">${ai.outros_motivos?.[i]||''}</div>
+    </div>`).join('');
+
+  const waMsg = waLink(`Olá, Jordana! Fiz o diagnóstico no site e o sistema indicou o *${tier.name}* (${tier.preco}) como melhor escolha para minha empresa. Gostaria de mais informações para contratar.`);
+
+  document.getElementById('rec').innerHTML=`
+    <div class="melhor-escolha">
+      <div class="mc-star"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+      <div><div class="mc-label">Melhor escolha</div><div class="mc-name">${tier.name}</div></div>
+    </div>
+
+    <div class="score-breakdown">
+      <div class="sb-title">Pontuação do perfil</div>
+      <div class="sb-rows">${bdRows}</div>
+      <div class="sb-total"><span class="st-label">Total</span><span class="st-val">${total} / 14 pts</span></div>
+      <div class="score-bar"><div class="score-track"><div class="score-fill" style="width:${pct}%;background:${barColor}"></div></div></div>
+      <div class="tier-labels"><span>Básico (≤6)</span><span>Essencial (7–11)</span><span>Avançado (12+)</span></div>
+    </div>
+
+    <div class="rec-card">
+      <h3>${tier.name}</h3>
+      <div class="rec-price">${tier.preco}</div>
+      <div class="rec-diag"><strong style="font-weight:500;color:var(--color-text-primary);display:block;margin-bottom:4px">Diagnóstico</strong>${ai.diagnostico}</div>
+      <div style="font-size:13px;color:var(--color-text-secondary);margin-bottom:12px;line-height:1.6">${ai.justificativa}</div>
+      <ul class="rec-items">${benHtml}</ul>
+      <div class="next-box"><strong>Próximo passo:</strong> ${ai.proximo_passo}</div>
+    </div>
+
+    <a class="cta-btn" href="${waMsg}" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.112 1.522 5.836L.057 23.886a.5.5 0 0 0 .61.61l6.05-1.465A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.656-.519-5.168-1.42l-.368-.221-3.812.923.938-3.739-.24-.379A9.945 9.945 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Falar com a Jordana no WhatsApp
+    </a>
+
+    ${outrosHtml?`<div class="outros-title">Outras opções analisadas</div><div class="outros-grid">${outrosHtml}</div>`:''}`;
+
+  document.getElementById('rec').style.display='block';
+}
+
+function showMEIAlert(){
+  document.getElementById('loading').style.display='none';
+  const motivo=S.fat>6750?'faturamento acima de R$ 6.750/mês':'mais de 1 funcionário';
+  const waMsg=waLink('Olá, Jordana! Fiz o diagnóstico no site e foi identificado que meu enquadramento como MEI pode estar incorreto ('+motivo+'). Gostaria de entender as opções corretas de enquadramento e estratégia tributária.');
+  document.getElementById('rec').innerHTML=`
+    <div class="alerta-mei">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#BA7517" stroke-width="1.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span style="font-size:11px;font-weight:500;color:#633806;text-transform:uppercase;letter-spacing:.04em">Inconsistência detectada</span>
+      </div>
+      <div class="am-title">Seu enquadramento como MEI pode estar incorreto</div>
+      <div class="am-desc">Identificamos que sua empresa possui <strong style="font-weight:500">${motivo}</strong>, o que não se enquadra nos limites do MEI. Recomendamos uma análise para identificar o enquadramento correto e a melhor estratégia tributária.</div>
+      <a class="am-cta" href="${waMsg}" target="_blank">Falar com a Jordana no WhatsApp</a>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 14px;font-size:13px;color:var(--color-text-secondary);line-height:1.6">Uma regularização adequada pode resultar em economia tributária e evitar multas e autuações futuras.</div>`;
+  document.getElementById('rec').style.display='block';
+}
+
+function restart(){
+  S.porte=null;S.fat=5000;S.funcs=null;S.needs=[];S.urgencia=null;
+  document.querySelectorAll('.copt,.pill').forEach(el=>{el.classList.remove('sel');el.classList.remove('sel-warn')});
+  document.getElementById('fat').value=5000; updFat();
+  ['b1','b3','b4'].forEach(id=>document.getElementById(id).disabled=true);
+  document.getElementById('rw').style.display='none';
+  document.getElementById('fw').style.display='block';
+  ['warnFat','warnFunc'].forEach(id=>document.getElementById(id).style.display='none');
+  goStep(1);
+}
+</script>
